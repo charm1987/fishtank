@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0E7490">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>FishTank - Aquarium Maintenance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-top">
+                <div class="logo"><span class="logo-icon">&#128032;</span><span class="logo-text">FishTank</span></div>
+                <button class="icon-btn" id="btnLang">&#127760;</button>
+            </div>
+        </header>
+        <main id="mainContent">
+            <!-- Tanks View -->
+            <section id="viewTanks" class="view active">
+                <div class="section-header"><h2 data-i18n="my_tanks">My Tanks</h2><button class="add-btn" id="btnAddTank">+</button></div>
+                <div id="tankList" class="tank-list"></div>
+            </section>
+            <!-- Tank Detail View -->
+            <section id="viewTank" class="view">
+                <div class="section-header"><button class="back-btn" id="btnBackToTanks">&#8249; <span data-i18n="tanks">Tanks</span></button></div>
+                <h2 class="tank-title" id="tankDetailTitle"></h2>
+                <!-- Quick Actions -->
+                <div class="quick-actions" id="quickActions"></div>
+                <!-- Parameters -->
+                <div class="params-card" id="paramsCard">
+                    <h3 data-i18n="water_params">Water Parameters</h3>
+                    <div id="paramReadings" class="param-readings"></div>
+                    <button class="log-btn" id="btnLogParam" data-i18n="log_reading">Log Reading</button>
+                </div>
+                <!-- Livestock -->
+                <div class="livestock-card">
+                    <h3 data-i18n="livestock">Livestock</h3>
+                    <div id="livestockList" class="livestock-list"></div>
+                    <button class="log-btn" id="btnAddFish" data-i18n="add_fish">Add Fish/Plant</button>
+                </div>
+            </section>
+            <!-- History View -->
+            <section id="viewHistory" class="view">
+                <div class="section-header"><h2 data-i18n="maintenance_log">Maintenance Log</h2></div>
+                <div id="historyList" class="history-list"></div>
+            </section>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-view="viewTanks"><span class="nav-icon">&#128032;</span><span data-i18n="tanks">Tanks</span></button>
+            <button class="nav-item" data-view="viewHistory"><span class="nav-icon">&#128203;</span><span data-i18n="log">Log</span></button>
+        </nav>
+        <!-- Add Tank Modal -->
+        <div class="modal-overlay" id="modalAddTank" style="display:none;">
+            <div class="modal"><div class="modal-header"><h3 data-i18n="add_tank">Add Tank</h3><button class="close-btn" id="btnCloseAddTank">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label data-i18n="tank_name">Tank Name</label><input type="text" id="inputTankName" class="form-input" placeholder="e.g. Living Room 55gal"></div>
+                <div class="form-row"><div class="form-group half"><label data-i18n="size_gallons">Size (gal/L)</label><input type="text" id="inputTankSize" class="form-input" placeholder="55"></div><div class="form-group half"><label data-i18n="tank_type">Type</label><select id="inputTankType" class="form-input"><option value="freshwater">Freshwater</option><option value="saltwater">Saltwater</option><option value="brackish">Brackish</option><option value="reef">Reef</option><option value="planted">Planted</option></select></div></div>
+                <button class="primary-btn" id="btnSaveTank" data-i18n="save">Save</button>
+            </div></div>
+        </div>
+        <!-- Log Param Modal -->
+        <div class="modal-overlay" id="modalLogParam" style="display:none;">
+            <div class="modal"><div class="modal-header"><h3 data-i18n="log_reading">Log Reading</h3><button class="close-btn" id="btnCloseLogParam">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>pH</label><input type="number" id="inputPH" class="form-input" placeholder="7.0" step="0.1" min="0" max="14"></div>
+                <div class="form-row"><div class="form-group half"><label>NH3 (ppm)</label><input type="number" id="inputNH3" class="form-input" placeholder="0" step="0.1" min="0"></div><div class="form-group half"><label>NO2 (ppm)</label><input type="number" id="inputNO2" class="form-input" placeholder="0" step="0.1" min="0"></div></div>
+                <div class="form-row"><div class="form-group half"><label>NO3 (ppm)</label><input type="number" id="inputNO3" class="form-input" placeholder="0" step="1" min="0"></div><div class="form-group half"><label>&#127777; Temp</label><input type="number" id="inputTemp" class="form-input" placeholder="78" step="0.5"></div></div>
+                <button class="primary-btn" id="btnSaveParam" data-i18n="save">Save</button>
+            </div></div>
+        </div>
+        <!-- Add Fish Modal -->
+        <div class="modal-overlay" id="modalAddFish" style="display:none;">
+            <div class="modal"><div class="modal-header"><h3 data-i18n="add_fish">Add Fish/Plant</h3><button class="close-btn" id="btnCloseAddFish">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label data-i18n="species_name">Species</label><input type="text" id="inputFishName" class="form-input" placeholder="e.g. Neon Tetra"></div>
+                <div class="form-row"><div class="form-group half"><label data-i18n="quantity">Quantity</label><input type="number" id="inputFishQty" class="form-input" value="1" min="1"></div><div class="form-group half"><label data-i18n="type">Type</label><select id="inputFishType" class="form-input"><option value="fish">Fish</option><option value="plant">Plant</option><option value="shrimp">Shrimp</option><option value="snail">Snail</option><option value="other">Other</option></select></div></div>
+                <button class="primary-btn" id="btnSaveFish" data-i18n="save">Save</button>
+            </div></div>
+        </div>
+        <!-- Language -->
+        <div class="modal-overlay" id="modalLang" style="display:none;">
+            <div class="modal modal-sm"><div class="modal-header"><h3 data-i18n="language">Language</h3><button class="close-btn" id="btnCloseLang">&times;</button></div>
+            <div class="modal-body"><button class="lang-btn" data-lang="en">English</button><button class="lang-btn" data-lang="zh">&#20013;&#25991;</button><button class="lang-btn" data-lang="es">Espa&#241;ol</button><button class="lang-btn" data-lang="ja">&#26085;&#26412;&#35486;</button><button class="lang-btn" data-lang="de">Deutsch</button><button class="lang-btn" data-lang="fr">Fran&#231;ais</button></div></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
